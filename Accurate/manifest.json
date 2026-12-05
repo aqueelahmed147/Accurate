@@ -259,6 +259,18 @@
       "formats": ["mp4", "m3u8"],
       "logo": "https://i.postimg.cc/1tHrBvzs/vixsrc.png",
       "contentLanguage": ["en", "Ita"]
+    },
+    {
+      "id": "yts",
+      "name": "YTS",
+      "description": "Torrent streams from YTS mirrors and Popcorn Time API, looked up by IMDb/TMDB ID",
+      "version": "1.2.0",
+      "filename": "providers/yts.js",
+      "supportedTypes": ["movie", "tv"],
+      "enabled": true,
+      "contentLanguage": ["en"],
+      "formats": ["torrent", "magnet"],
+      "resources": ["stream"]
     }
   ]
 }
