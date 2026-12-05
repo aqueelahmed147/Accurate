@@ -1,0 +1,229 @@
+{
+  "name": "Accurate",
+  "version": "1.1.0",
+  "description": "Accurate Nuvio plugin repository, properly matches imdb/tmdb id to get accurate streams",
+  "scrapers": [
+    {
+      "id": "cinejoy",
+      "name": "CineJoy",
+      "description": "Direct HLS streams from CineJoy (wing.st), looked up by TMDB ID",
+      "version": "1.0.0",
+      "filename": "providers/cinejoy.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true,
+      "contentLanguage": [
+        "en"
+      ],
+      "formats": [
+        "m3u8"
+      ],
+      "resources": [
+        "stream"
+      ]
+    },
+    {
+      "id": "einthusan",
+      "name": "Einthustan",
+      "description": "1080p Movies in Multi-Lang",
+      "version": "1.0.0",
+      "author": "✮☆[D3ADLY]☆✮",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/einthusan.js",
+      "enabled": true,
+      "hasSettings": true,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "https://i.postimg.cc/QCFYLyRR/einthusan.png",
+      "contentLanguage": [
+        "hi",
+        "ta",
+        "te",
+        "ba"
+      ]
+    },
+    {
+      "id": "imdbplay",
+      "name": "IMDbPlay",
+      "description": "Direct HLS streams from VidBolt servers (imdbplay.tech), looked up by TMDB/IMDb ID",
+      "version": "1.1.0",
+      "filename": "providers/imdbplay.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true,
+      "contentLanguage": [
+        "en"
+      ],
+      "formats": [
+        "m3u8"
+      ],
+      "resources": [
+        "stream"
+      ]
+    },
+    {
+      "id": "peachify",
+      "name": "Peachify",
+      "description": "Direct HLS and MP4 streams from Peachify (Orion, Vidzee, Nitno, Vidy, Hexon), looked up by TMDB/IMDb ID",
+      "version": "3.3.0",
+      "filename": "providers/peachify.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true,
+      "contentLanguage": [
+        "en",
+        "hi"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "resources": [
+        "stream"
+      ]
+    },
+    {
+      "id": "streamimdb",
+      "name": "StreamIMDB",
+      "description": "Direct HLS streams from streamimdb.ru / imdb.su (vaplayer), looked up by IMDb/TMDB ID",
+      "version": "1.0.0",
+      "filename": "providers/streamimdb.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true,
+      "contentLanguage": [
+        "en"
+      ],
+      "formats": [
+        "m3u8"
+      ],
+      "resources": [
+        "stream"
+      ]
+    },
+    {
+      "id": "torrentio",
+      "name": "🧲 Torrentio",
+      "description": "Torrentio – Torrent streaming. Supports optional debrid services.",
+      "version": "1.0.0",
+      "author": "Nuvio Team",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/torrentio.js",
+      "enabled": true,
+      "hasSettings": true,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "https://i.postimg.cc/ZRYTCy0T/torrentio.png",
+      "contentLanguage": [
+        "en",
+        "hi"
+      ]
+    },
+    {
+      "id": "vidlink",
+      "name": "VidLink",
+      "description": "Vidlink streaming with encrypted TMDB ID support for movies and TV shows",
+      "version": "1.0.0",
+      "author": "Nuvio Team",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vidlink.js",
+      "enabled": true,
+      "hasSettings": true,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "https://i.postimg.cc/RZRHQd75/vidlink.png",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "vidrock",
+      "name": "🪨 VidRock",
+      "description": "VidRock - 1080p 480p and 360p",
+      "version": "1.0.0",
+      "author": "Nuvio Team",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vidrock.js",
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "https://i.postimg.cc/brxL7qg3/multivid.png",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "vidsrc",
+      "name": "VidSrc",
+      "description": "Vidsrc - The best place to watch movies and TV shows online for free. Stream in 1080p HD",
+      "version": "2.0.0",
+      "author": "Nuvio Team",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/vidsrc.js",
+      "enabled": true,
+      "hasSettings": true,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "https://i.postimg.cc/ncMLBsLJ/vidsrc.png",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "yts",
+      "name": "YTS",
+      "description": "Torrent streams from YTS mirrors and Popcorn Time API, looked up by IMDb/TMDB ID",
+      "version": "1.2.1",
+      "filename": "providers/yts.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true,
+      "contentLanguage": [
+        "en"
+      ],
+      "formats": [
+        "torrent",
+        "magnet"
+      ],
+      "resources": [
+        "stream"
+      ]
+    }
+  ]
+}
