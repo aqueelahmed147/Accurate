@@ -22,7 +22,7 @@ const VIDY_REFERER = "https://www.vidy.st/";
 const VIDY_SERVER_GROUPS = [["Miami", "Boise"], ["Seattle"], ["Delhi"]];
 
 const FALLBACK_TMDB_KEY = "b030404650f279792a8d3287232358e3";
-const LOOKUP_BUDGET_MS = 18000;
+const LOOKUP_BUDGET_MS = 15000; // PopcornBox stops a JS provider after 20 s, start-up included
 const API_TIMEOUT_MS = 11000;
 const CHECK_TIMEOUT_MS = 6000;
 const PROBE_TIMEOUT_MS = 5000;

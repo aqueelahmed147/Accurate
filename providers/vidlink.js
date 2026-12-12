@@ -264,6 +264,60 @@ function createStreamTitle(mediaInfo) {
   }
   return mediaInfo.year ? `${mediaInfo.title} (${mediaInfo.year})` : mediaInfo.title;
 }
+// For some titles vidlink answers with "url" values that are only placeholder
+// page names, e.g. "https://www.fzmovies.cms/movie-Inception_1080P-.html/..."
+// or "https://ailok.pe/info/John Wick: Chapter 4-480P-h265": not media files,
+// not even resolvable hosts. Only real http(s) media URLs are kept.
+function isPlayableUrl(url) {
+  return typeof url === "string" && /^https?:\/\/[^\s/]+\.[a-z]{2,}(?::\d+)?\/\S*$/i.test(url) && !/\.html?(?:\/|$|\?)/i.test(url);
+}
+function isPlayableEntry(entry) {
+  return entry && isPlayableUrl(entry.url);
+}
+// MovieBox's CDN (*.hakunaymatata.com) refuses requests without its own
+// Referer (it answers 429), so those files get that Referer.
+var MOVIEBOX_HEADERS = {
+  "User-Agent": VIDLINK_HEADERS["User-Agent"],
+  "Referer": "https://movieboxonline.net/"
+};
+function headersFor(url) {
+  const m = String(url || "").match(/^https?:\/\/([^/?#]+)/i);
+  const host = m ? m[1].toLowerCase() : "";
+  return host.endsWith("hakunaymatata.com") && !host.startsWith("bcdnt.") ? MOVIEBOX_HEADERS : VIDLINK_HEADERS;
+}
+// vidlink caches its answers, so signed CDN links can already have expired
+// (the CDN then answers 429). Each direct file is checked with a 1-byte
+// request and dropped unless it answers 200/206. Playlists are not checked.
+function isAlive(stream) {
+  return __async(this, null, function* () {
+    if (/\.m3u8(?:$|[?#])/i.test(stream.url)) return true;
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 6000) : null;
+    try {
+      const resp = yield fetch(stream.url, {
+        headers: __spreadProps(__spreadValues({}, stream.headers || {}), { Range: "bytes=0-0" }),
+        signal: controller ? controller.signal : void 0
+      });
+      if (resp.body && resp.body.cancel) resp.body.cancel().catch(() => {});
+      return resp.status === 200 || resp.status === 206;
+    } catch (e) {
+      return false;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  });
+}
+function keepAlive(streams) {
+  return __async(this, null, function* () {
+    const verdicts = yield Promise.all(streams.map((s) => isAlive(s)));
+    return streams.filter((s, i) => verdicts[i]);
+  });
+}
+function formatSize(bytes) {
+  const n = Number(bytes);
+  if (!n || n <= 0) return "Unknown";
+  return n >= 1073741824 ? (n / 1073741824).toFixed(2) + " GB" : Math.round(n / 1048576) + " MB";
+}
 function processVidlinkResponse(data, mediaInfo) {
   const streams = [];
   try {
@@ -286,15 +340,15 @@ function processVidlinkResponse(data, mediaInfo) {
     if (data.stream && data.stream.qualities) {
       console.log(`[Vidlink] Processing qualities from stream object`);
       Object.entries(data.stream.qualities).forEach(([qualityKey, qualityData]) => {
-        if (qualityData.url) {
+        if (qualityData.url && isPlayableEntry(qualityData)) {
           const quality = extractQuality({ quality: qualityKey });
           streams.push({
             name: `Vidlink - ${quality}`,
             title: streamTitle,
             url: qualityData.url,
             quality,
-            size: "Unknown",
-            headers: VIDLINK_HEADERS,
+            size: formatSize(qualityData.size),
+            headers: headersFor(qualityData.url),
             provider: "vidlink",
             subtitles
           });
@@ -442,11 +496,22 @@ function getStreams(tmdbId, mediaType = "movie", seasonNum = null, episodeNum = 
           (ps) => fetchAndParseM3U8(ps.url, ps.mediaInfo, ps.subtitles)
         );
         const parsedStreamArrays = yield Promise.all(playlistPromises);
-        const allStreams = directStreams.concat(...parsedStreamArrays);
+        const allStreams = directStreams.concat(...parsedStreamArrays).filter((s) => isPlayableUrl(s.url));
+        allStreams.forEach((s) => { s.headers = headersFor(s.url); });
+        const alive = yield keepAlive(allStreams);
+        allStreams.length = 0;
+        allStreams.push(...alive);
         allStreams.sort((a, b) => (QUALITY_ORDER[b.quality] || -3) - (QUALITY_ORDER[a.quality] || -3));
         console.log(`[Vidlink] Successfully processed ${allStreams.length} total streams`);
         return allStreams;
       } else {
+        const playable = directStreams.filter((s) => isPlayableUrl(s.url));
+        directStreams.length = 0;
+        directStreams.push(...playable);
+        directStreams.forEach((s) => { s.headers = headersFor(s.url); });
+        const alive = yield keepAlive(directStreams);
+        directStreams.length = 0;
+        directStreams.push(...alive);
         directStreams.sort((a, b) => (QUALITY_ORDER[b.quality] || -3) - (QUALITY_ORDER[a.quality] || -3));
         console.log(`[Vidlink] Successfully processed ${directStreams.length} streams`);
         return directStreams;
