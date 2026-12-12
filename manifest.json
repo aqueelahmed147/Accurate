@@ -1,6 +1,6 @@
 {
   "name": "Accurate",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Accurate Nuvio plugin repository, properly matches imdb/tmdb id to get accurate streams",
   "scrapers": [
     {
@@ -27,8 +27,8 @@
     {
       "id": "einthusan",
       "name": "Einthustan",
-      "description": "1080p Movies in Multi-Lang",
-      "version": "1.0.0",
+      "description": "1080p MP4 movies in Hindi, Tamil, Telugu, Malayalam, Kannada and Bengali from Einthusan, looked up by IMDb ID",
+      "version": "1.1.0",
       "author": "✮☆[D3ADLY]☆✮",
       "supportedTypes": [
         "movie",
@@ -71,10 +71,37 @@
       ]
     },
     {
+      "id": "netmirror",
+      "name": "NetMirror",
+      "description": "Direct MP4 streams from NetMirror (netmirror.live), incl. Hindi/Tamil/Telugu dubs, matched by TMDB/IMDb ID",
+      "version": "1.0.0",
+      "filename": "providers/netmirror.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true,
+      "contentLanguage": [
+        "en",
+        "hi",
+        "ta",
+        "te",
+        "ml",
+        "kn",
+        "bn"
+      ],
+      "formats": [
+        "mp4"
+      ],
+      "resources": [
+        "stream"
+      ]
+    },
+    {
       "id": "peachify",
       "name": "Peachify",
       "description": "Direct HLS and MP4 streams from Peachify (Orion, Vidzee, Nitno, Vidy, Hexon), looked up by TMDB/IMDb ID",
-      "version": "3.3.0",
+      "version": "3.3.1",
       "filename": "providers/peachify.js",
       "supportedTypes": [
         "movie",
@@ -97,7 +124,7 @@
       "id": "streamimdb",
       "name": "StreamIMDB",
       "description": "Direct HLS streams from streamimdb.ru / imdb.su (vaplayer), looked up by IMDb/TMDB ID",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "filename": "providers/streamimdb.js",
       "supportedTypes": [
         "movie",
@@ -140,8 +167,8 @@
     {
       "id": "vidlink",
       "name": "VidLink",
-      "description": "Vidlink streaming with encrypted TMDB ID support for movies and TV shows",
-      "version": "1.0.0",
+      "description": "Direct MP4/HLS streams from Vidlink, looked up by TMDB ID (placeholder and expired links are left out)",
+      "version": "1.1.0",
       "author": "Nuvio Team",
       "supportedTypes": [
         "movie",
@@ -162,8 +189,8 @@
     {
       "id": "vidrock",
       "name": "🪨 VidRock",
-      "description": "VidRock - 1080p 480p and 360p",
-      "version": "1.0.0",
+      "description": "Direct HLS streams from VidRock servers, incl. Hindi/Tamil dubs, looked up by TMDB ID",
+      "version": "1.1.0",
       "author": "Nuvio Team",
       "supportedTypes": [
         "movie",
