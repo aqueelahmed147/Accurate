@@ -224,7 +224,14 @@ async function buildStream(server, entry, label) {
   try {
     const url = decryptStreamUrl(entry.url);
     if (!/^https?:\/\//i.test(url)) return null;
-    const resp = await fetchWithTimeout(url, { headers: HEADERS }, 8000);
+    // Nova (the only server with a 1080p master) answers 403 at random, about
+    // one request in six; retry quick refusals so it isn't dropped.
+    let resp = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      resp = await fetchWithTimeout(url, { headers: HEADERS }, 8000);
+      if (resp.ok || [403, 429, 500, 502, 503, 504].indexOf(resp.status) < 0) break;
+      await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
+    }
     if (!resp.ok) return null;
     const info = inspectPlaylist(await resp.text(), url);
     if (!info) return null;
